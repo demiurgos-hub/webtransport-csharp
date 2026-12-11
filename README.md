@@ -69,7 +69,7 @@ Install the package from its release tag on the `upm` branch, which holds the as
 }
 ```
 
-Each release is also attached to its GitHub release as a tarball for Unity's "Add package from tarball". The package uses the same `.NET Standard 2.1` managed assemblies as the NuGet packages. Its template lives under `upm/io.demiurgos.webtransport`, and local builds write the assembled package to `artifacts/upm/io.demiurgos.webtransport`.
+Each release is also attached to its GitHub release as a tarball for Unity's "Add package from tarball". To release, commit the assembled package from `artifacts/upm/io.demiurgos.webtransport` as the new tip of the `upm` branch and tag it `upm/vX.Y.Z`. The package uses the same `.NET Standard 2.1` managed assemblies as the NuGet packages. Its template lives under `upm/io.demiurgos.webtransport`, and local builds write the assembled package to `artifacts/upm/io.demiurgos.webtransport`.
 
 Unity desktop builds can use the packaged Windows x64 native plugin. Unity WebGL builds cannot use this native backend because WebGL runs inside the browser sandbox and cannot load the MsQuic DLL through P/Invoke. A WebGL-capable backend is possible, but it would need to call the browser's WebTransport JavaScript API and would be shipped as separate backend/runtime support.
 
