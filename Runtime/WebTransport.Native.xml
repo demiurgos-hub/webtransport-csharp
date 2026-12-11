@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WebTransport.Native</name>
+    </assembly>
+    <members>
+        <member name="T:WebTransport.Native.NativeWebTransportBackend">
+            <summary>
+            Thin managed facade over the native WebTransport C ABI.
+            </summary>
+        </member>
+        <member name="T:WebTransport.Native.WebTransportNativeConnectOptions">
+            <summary>
+            Native connection options passed across the C ABI.
+            </summary>
+        </member>
+        <member name="T:WebTransport.Native.WebTransportNativeEvent">
+            <summary>
+            Event produced by the native WebTransport completion queue.
+            </summary>
+        </member>
+        <member name="T:WebTransport.Native.WebTransportNativeEventType">
+            <summary>
+            Event kinds emitted by the native completion queue.
+            </summary>
+        </member>
+        <member name="T:WebTransport.Native.WebTransportNativeException">
+            <summary>
+            Exception thrown when the native WebTransport backend returns an error.
+            </summary>
+        </member>
+        <member name="T:WebTransport.Native.WebTransportNativeStatus">
+            <summary>
+            Status codes returned by the native WebTransport ABI.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WebTransport.Client</name>
+    </assembly>
+    <members>
+        <member name="T:WebTransport.IWebTransportBackend">
+            <summary>
+            Backend abstraction used by the public client API.
+            </summary>
+        </member>
+        <member name="P:WebTransport.IWebTransportSessionBackend.CloseCompletion">
+            <summary>Completes with peer application close metadata, or faults on an unreasoned transport close.</summary>
+        </member>
+        <member name="T:WebTransport.WebTransportClient">
+            <summary>
+            Client entry point for opening WebTransport sessions.
+            </summary>
+        </member>
+        <member name="T:WebTransport.WebTransportClientOptions">
+            <summary>
+            Options used when creating and connecting a WebTransport client.
+            </summary>
+        </member>
+        <member name="P:WebTransport.WebTransportClientOptions.Headers">
+            <summary>
+            Additional HTTP headers sent with the WebTransport CONNECT request.
+            </summary>
+        </member>
+        <member name="P:WebTransport.WebTransportClientOptions.ConnectTimeout">
+            <summary>
+            Maximum time allowed for the QUIC, HTTP/3, and WebTransport handshake.
+            </summary>
+        </member>
+        <member name="P:WebTransport.WebTransportClientOptions.IdleTimeout">
+            <summary>
+            Maximum transport idle time before the native backend closes the connection.
+            This does not enable keepalive; peer keepalive packets can prevent idle expiry.
+            </summary>
+        </member>
+        <member name="P:WebTransport.WebTransportClientOptions.EnableDatagrams">
+            <summary>
+            Enables HTTP/3 datagram negotiation.
+            </summary>
+        </member>
+        <member name="P:WebTransport.WebTransportClientOptions.AllowUntrustedCertificates">
+            <summary>
+            Allows development certificates. This should not be enabled in production.
+            </summary>
+        </member>
+        <member name="T:WebTransport.WebTransportCloseInfo">
+            <summary>
+            Close information sent when ending a WebTransport session.
+            </summary>
+        </member>
+        <member name="T:WebTransport.WebTransportDatagram">
+            <summary>
+            Represents a WebTransport datagram payload.
+            </summary>
+        </member>
+        <member name="T:WebTransport.WebTransportErrorCode">
+            <summary>
+            High-level error category for WebTransport failures.
+            </summary>
+        </member>
+        <member name="F:WebTransport.WebTransportErrorCode.IdleTimeout">
+            <summary>The transport reached its negotiated connection idle timeout.</summary>
+        </member>
+        <member name="T:WebTransport.WebTransportException">
+            <summary>
+            Exception thrown by the managed WebTransport client.
+            </summary>
+        </member>
+        <member name="T:WebTransport.WebTransportSession">
+            <summary>
+            Represents an established WebTransport session.
+            </summary>
+        </member>
+        <member name="P:WebTransport.WebTransportSession.CloseCompletion">
+            <summary>Completes with the peer's application close code and reason.</summary>
+            <remarks>Transport loss, local close and disposal fault this task. The first terminal result is retained.</remarks>
+        </member>
+        <member name="T:WebTransport.WebTransportStream">
+            <summary>
+            Represents a reliable WebTransport stream.
+            </summary>
+        </member>
+    </members>
+</doc>
