@@ -59,7 +59,17 @@ If native loading fails, first verify that the application is running as a 64-bi
 
 ## Unity
 
-Unity users should consume the same `.NET Standard 2.1` managed assemblies as other C# users. The UPM package template lives under `upm/io.demiurgos.webtransport`, and generated release packages are written to `artifacts/upm/io.demiurgos.webtransport`.
+Install the package from its release tag on the `upm` branch, which holds the assembled package with its managed assemblies, native plugins and Unity metadata. In `Packages/manifest.json`:
+
+```json
+{
+  "dependencies": {
+    "io.demiurgos.webtransport": "https://github.com/demiurgos-hub/webtransport-csharp.git#upm/v0.3.1"
+  }
+}
+```
+
+Each release is also attached to its GitHub release as a tarball for Unity's "Add package from tarball". The package uses the same `.NET Standard 2.1` managed assemblies as the NuGet packages. Its template lives under `upm/io.demiurgos.webtransport`, and local builds write the assembled package to `artifacts/upm/io.demiurgos.webtransport`.
 
 Unity desktop builds can use the packaged Windows x64 native plugin. Unity WebGL builds cannot use this native backend because WebGL runs inside the browser sandbox and cannot load the MsQuic DLL through P/Invoke. A WebGL-capable backend is possible, but it would need to call the browser's WebTransport JavaScript API and would be shipped as separate backend/runtime support.
 

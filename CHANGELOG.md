@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
+
+The Unity package is now published: install `https://github.com/demiurgos-hub/webtransport-csharp.git#upm/v0.3.1` with the Unity Package Manager, or the tarball attached to the GitHub release.
 
 ### Added
 
