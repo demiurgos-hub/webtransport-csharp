@@ -1,5 +1,7 @@
 # WebTransport for C# and Unity
 
+We created this client for [Golem Engine](https://golemengine.dev/) so Unity games could connect to multiplayer servers over WebTransport. You can use it with any compatible WebTransport server.
+
 Send reliable commands and time-sensitive updates over one WebTransport connection. A .NET app or Unity game can use an ordered stream for chat and datagrams for player positions, where a fresh update matters more than a missed one.
 
 [NuGet](https://www.nuget.org/packages/Demiurgos.WebTransport.Client) · [Unity](#unity) · [C# example](#send-and-receive) · [Release notes](CHANGELOG.md) · [Build from source](docs/build.md)
