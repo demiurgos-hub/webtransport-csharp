@@ -1,31 +1,11 @@
-# Unity Notes
+# Using WebTransport in Unity
 
-`Demiurgos.WebTransport.Client` targets `.NET Standard 2.1` and does not expose Unity-specific APIs.
+The [Unity installation guide](../../README.md#unity) covers the Git URL and tarball for Windows x64. Both include the managed client and its native dependencies. Unity WebGL, Android, iOS, macOS and Linux are unsupported in v0.3.1.
 
-Unity consumers should prefer the generated UPM package at:
+## Connection lifetime
 
-```text
-artifacts/upm/io.demiurgos.webtransport
-```
+- Use the `WebTransport` namespace. Call `WebTransportClient.ConnectAsync` once for a session, then open streams or send datagrams as needed.
+- Hold the client and session on a component or service while the connection is active. Cancel pending reads when the owner shuts down, then dispose streams, the session and the client in that order.
+- Use streams when order matters and datagrams for updates that can be lost. The [C# example](../../README.md#send-and-receive) demonstrates both.
 
-Release packaging is assembled with:
-
-```powershell
-.\scripts\Build-Packages.ps1 -Configuration Release -NativePreset windows-msquic-release -Rid win-x64
-```
-
-Manual Unity imports should include:
-
-- `WebTransport.Client.dll`
-- `WebTransport.Native.dll`
-- the native `webtransport_native` binary for each target platform
-
-The native binaries should be placed using Unity's plugin import layout, for example:
-
-```text
-Assets/Plugins/x86_64/webtransport_native.dll
-Assets/Plugins/Android/arm64-v8a/libwebtransport_native.so
-Assets/Plugins/iOS/libwebtransport_native.a
-```
-
-WebGL is not supported by the native backend. A browser JavaScript backend would be a separate package.
+See [session lifetime and troubleshooting](../../docs/sessions.md) for disconnects and native loader errors. To assemble the package locally, follow the [build guide](../../docs/build.md#assemble-packages).

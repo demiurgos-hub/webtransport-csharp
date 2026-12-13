@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 232" width="960" height="232" role="img" aria-labelledby="title desc">
+  <title id="title">One WebTransport session, two ways to send data</title>
+  <desc id="desc">The client sends a chat message as reliable, ordered bytes. Player positions travel in separate datagrams. One update is lost and the next still arrives.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#abc7e5" opacity=".14"/>
+    </pattern>
+    <path id="arrow" d="M0 0 11 6 0 12Z"/>
+    <rect id="packet" width="56" height="30" rx="6" stroke-width="1.8"/>
+    <g id="app" stroke="#afc7df" stroke-width="2.5" fill="#1c344f">
+      <rect x="-32" y="-25" width="64" height="43" rx="5"/>
+      <path d="M-14 26h28M0 18v8M-10-12l-8 8 8 8M10-12l8 8-8 8" fill="none"/>
+    </g>
+    <g id="server" stroke="#afc7df" stroke-width="2.5" fill="#1c344f">
+      <rect x="-30" y="-23" width="60" height="20" rx="4"/>
+      <rect x="-30" y="3" width="60" height="20" rx="4"/>
+      <path d="M-18-13h2M-18 13h2M3-13h15M3 13h15"/>
+    </g>
+  </defs>
+  <rect width="960" height="232" rx="14" fill="#101c2b"/>
+  <rect width="960" height="232" rx="14" fill="url(#grid)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#f3f8ff" stroke-linejoin="round" stroke-linecap="round">
+    <g text-anchor="middle" font-weight="600">
+      <use xlink:href="#app" x="96" y="101"/>
+      <use xlink:href="#server" x="864" y="101"/>
+      <text x="96" y="164" font-size="20">C# client</text>
+      <text x="864" y="164" font-size="20">Server</text>
+      <text x="480" y="37" font-size="20" fill="#a2c6ff">Reliable stream · Chat</text>
+      <path d="M174 76H776" stroke="#86b5ff" stroke-width="2.5"/>
+      <use xlink:href="#arrow" x="772" y="70" fill="#86b5ff"/>
+      <rect x="330" y="56" width="300" height="40" rx="8" fill="#244575" stroke="#86b5ff" stroke-width="1.8"/>
+      <text x="480" y="82" font-size="18">Hello, team!</text>
+      <text x="480" y="147" font-size="20" fill="#71e4cd">Datagrams · Player positions</text>
+      <path d="M174 184H776" stroke="#63d3bc" stroke-dasharray="6 7" stroke-width="2.5"/>
+      <use xlink:href="#arrow" x="772" y="178" fill="#63d3bc"/>
+      <g fill="#164541" stroke="#63d3bc">
+        <use xlink:href="#packet" x="330" y="169"/>
+        <use xlink:href="#packet" x="574" y="169"/>
+      </g>
+      <use xlink:href="#packet" x="452" y="169" fill="#101c2b" stroke="#ffab85" stroke-dasharray="4 4"/>
+      <path d="M474 178l12 12m0-12-12 12" stroke="#ffab85" stroke-width="2.5"/>
+      <text x="358" y="190" font-size="17">01</text>
+      <text x="602" y="190" font-size="17">03</text>
+    </g>
+  </g>
+</svg>
